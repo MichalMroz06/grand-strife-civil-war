@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://5uhogxll58lb" path="res://scenes/ui/player_hud/hud.tscn" id="12_uukly"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k188v"]
+radius = 16.0
 
 [sub_resource type="Animation" id="Animation_lqpcr"]
 length = 0.001
@@ -91,6 +92,7 @@ texture = ExtResource("2_d2wla")
 hframes = 5
 
 [node name="player_hitbox_shape" type="CollisionShape2D" parent="." unique_id=1253691382]
+position = Vector2(0, 16)
 shape = SubResource("CircleShape2D_k188v")
 
 [node name="attack_hitbox" type="Area2D" parent="." unique_id=1393209494]

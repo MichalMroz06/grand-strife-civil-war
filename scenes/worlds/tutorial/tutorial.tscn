@@ -1,12 +1,21 @@
 [gd_scene format=3 uid="uid://jwwl74yu6ec2"]
 
+[ext_resource type="Script" uid="uid://cs5fy74xoa1fh" path="res://scenes/worlds/tutorial/tutorial.gd" id="1_cr3y1"]
 [ext_resource type="PackedScene" uid="uid://csi7d25781buj" path="res://scenes/prefabs/player/player.tscn" id="1_kqjhb"]
-[ext_resource type="Texture2D" uid="uid://cqsl1k4cqajgl" path="res://icon.png" id="2_omc0p"]
+[ext_resource type="Script" uid="uid://cr7xosj43eowm" path="res://scenes/worlds/tutorial/canvas_modulate.gd" id="2_omc0p"]
 
 [node name="tutorial" type="Node2D" unique_id=734917973]
+script = ExtResource("1_cr3y1")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1537503766]
-position = Vector2(248, 112)
-texture = ExtResource("2_omc0p")
+[node name="tile_map_layers" type="Node2D" parent="." unique_id=2096197997]
+
+[node name="ground_layer" type="TileMapLayer" parent="tile_map_layers" unique_id=1222710033]
+
+[node name="wall_layer" type="TileMapLayer" parent="tile_map_layers" unique_id=2135388976]
+
+[node name="props" type="Node2D" parent="." unique_id=1763478768]
 
 [node name="player" parent="." unique_id=980998309 instance=ExtResource("1_kqjhb")]
+
+[node name="canvas_modulate" type="CanvasModulate" parent="." unique_id=1594035180]
+script = ExtResource("2_omc0p")

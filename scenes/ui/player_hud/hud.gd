@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@onready var time_lbl: Label = $time_lbl
+
 @onready var hp_bar: ProgressBar = $health_bar
 @onready var stamina_bar: ProgressBar = $stamina_bar
 
@@ -15,6 +17,8 @@ func _ready() -> void:
 	
 	await player.ready
 	
+	time_lbl.text = TimeManager.get_paused_time_formatted()
+	
 	if player.health:
 		player.health.health_changed.connect(_on_health_changed)
 		_on_health_changed(player.health.current_health, player.health.max_health)
@@ -22,6 +26,9 @@ func _ready() -> void:
 	if player.stamina:
 		player.stamina.stamina_changed.connect(_on_stamina_changed)
 		_on_stamina_changed(player.stamina.current_stamina, player.stamina.max_stamina)
+
+func _physics_process(delta: float) -> void:
+	time_lbl.text = TimeManager.get_paused_time_formatted()
 
 func _on_health_changed(current: float, max_value: float) -> void:
 	if hp_bar == null:
