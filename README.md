@@ -79,7 +79,7 @@ The realm is bleeding. Set within an original, hand-crafted **dark medieval fant
 ## 🗺️ Roadmap & Development Status
 
 - [x] **Phase 1: Conceptualization & Lore Writing** (World-building, character design, core design document)
-- [ ] **Phase 2: Core Engine & Prototype Loop** (Movement, basic inventory, rudimentary survival systems)
+- [x] **Phase 2: Core Engine & Prototype Loop** (Movement, basic inventory, rudimentary survival systems)
 - [ ] **Phase 3: Content Expansion** (Quest systems, advanced combat, initial region implementation)
 - [ ] **Phase 4: Playtesting & Polish** (Balancing, bug fixing, community feedback integration)
 
@@ -110,6 +110,8 @@ Window settings could not be applied in default, cause of debbuging tools and em
     - `menu` - Folder with audio used in menu scenes
       - `soundtrack` - Folder with soundtrack audios files for menu
   - `backgrounds` - Folder with backgrounds for menu
+  - `objects` - Folder with assets for various object such as tiles or player movement
+    - `player` - Folder with assets for player movement, attack and many more
   - `ui` - Folder with UI graphics
     - `cursor` - Folder with cursor graphic
     - `elements` - Folder with ui elements assets
@@ -118,20 +120,27 @@ Window settings could not be applied in default, cause of debbuging tools and em
   - `autoload` - Folder with autoload scripts
   - `debug` - Folder with debug tools available globally
   - `resources` - Folder with resources used globally in project
+  - `state_machine` - Folder with state machine handler, state class
   - `translations` - Folder with data to translate game (currently available languages: EN, PL)
   - `ui_themes` - Folder with themes for ui
 - `scenes` - Folder with modular game elements
+  - `prefabs` - Folder with scenes and other elements for various objects such as player and many more
+    - `player` - Folder with scenes and logic for player
+      - `components` - Folder with components for player such as health or stamina
+      - `states` - Folder with state logic for player
   - `ui` - Folder with UI scenes and their logic
     - `menu_pages` - Folder with menu pages, such as `main_menu` or `settings`
       - `credits_lbls` - Folder with .md files for Credits section
       - `new_game_sections` - Folder with section used in new game page
       - `settings_sections` - Folder with section used in settings page
+    - `player_hud` - Folder with scenes for player hud
     - `ui_elements` - Folder with new custom ui elements
 
 ---
 
 ## 📁 User Folder:
 
+- `saves` - Folder with saves 
 - `settings.cfg` - Config folder with saved settings. Created with default values if doesn't exist
 
 ---
