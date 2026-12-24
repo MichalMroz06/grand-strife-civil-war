@@ -11,8 +11,11 @@
 [ext_resource type="Script" uid="uid://c8jwho6smx0ai" path="res://scenes/prefabs/player/states/hurt.gd" id="8_r8dyk"]
 [ext_resource type="Script" uid="uid://y0xwl7ln7q4t" path="res://scenes/prefabs/player/states/dead.gd" id="9_lqpcr"]
 [ext_resource type="Script" uid="uid://rwo3ax3ckp1v" path="res://scenes/prefabs/player/components/health_component.gd" id="10_awash"]
-[ext_resource type="Script" uid="uid://w5rgxbr21tr5" path="res://scenes/prefabs/player/components/stamina_component.gd" id="11_2wxvc"]
+[ext_resource type="Script" uid="uid://w5rgxbr21tr5" path="res://scenes/prefabs/player/components/mana_component.gd" id="11_2wxvc"]
 [ext_resource type="PackedScene" uid="uid://5uhogxll58lb" path="res://scenes/ui/player_hud/hud.tscn" id="12_uukly"]
+[ext_resource type="Script" uid="uid://bmdjfq4gv3587" path="res://scenes/prefabs/player/components/energy_component.gd" id="14_wrhcn"]
+[ext_resource type="Script" path="res://scenes/prefabs/player/components/hunger_component.gd" id="15_hunger"]
+[ext_resource type="Script" path="res://scenes/prefabs/player/components/thirst_component.gd" id="16_thirst"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k188v"]
 radius = 16.0
@@ -134,8 +137,17 @@ script = ExtResource("9_lqpcr")
 [node name="health_component" type="Node" parent="stats_components" unique_id=1526278668]
 script = ExtResource("10_awash")
 
-[node name="stamina_component" type="Node" parent="stats_components" unique_id=1007754720]
+[node name="mana_component" type="Node" parent="stats_components" unique_id=1007754720]
 script = ExtResource("11_2wxvc")
+
+[node name="energy_component" type="Node" parent="stats_components" unique_id=687595210]
+script = ExtResource("14_wrhcn")
+
+[node name="hunger_component" type="Node" parent="stats_components"]
+script = ExtResource("15_hunger")
+
+[node name="thirst_component" type="Node" parent="stats_components"]
+script = ExtResource("16_thirst")
 
 [node name="animations" type="AnimationPlayer" parent="." unique_id=2116924407]
 libraries/ = SubResource("AnimationLibrary_lqpcr")

@@ -9,7 +9,10 @@ var last_direction: Vector2 = Vector2.RIGHT
 @onready var sprite: Sprite2D = $player
 @onready var animations: AnimationPlayer = $animations
 @onready var health: HealthComponent = $stats_components/health_component
-@onready var stamina: StaminaComponent = $stats_components/stamina_component
+@onready var mana: ManaComponent = $stats_components/mana_component
+@onready var energy: EnergyComponent = $stats_components/energy_component
+@onready var hunger: HungerComponent = $stats_components/hunger_component
+@onready var thirst: ThirstComponent = $stats_components/thirst_component
 @onready var state_machine: StateMachine = $state_machine
 @onready var attack_hitbox: Area2D = $attack_hitbox
 
@@ -46,6 +49,12 @@ func update_move_animation(anim_name: String, move_dir: Vector2) -> void:
 			animations.play_backwards(anim_name)
 		else:
 			animations.play(anim_name)
+
+func register_activity_exertion(source: StringName, hunger_bonus: float, thirst_bonus: float, duration: float) -> void:
+	if hunger:
+		hunger.apply_activity_boost(source, hunger_bonus, duration)
+	if thirst:
+		thirst.apply_activity_boost(source, thirst_bonus, duration)
 
 func take_hit(damage: float, knockback: Vector2 = Vector2.ZERO) -> void:
 	if health.current_health <= 0.0:

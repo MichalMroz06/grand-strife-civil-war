@@ -15,7 +15,7 @@ func physics_update(_delta: float) -> void:
 	
 	var dir := player.get_input_vector()
 	if dir != Vector2.ZERO:
-		if Input.is_action_pressed("move_run") and player.stamina.current_stamina > 5.0:
+		if Input.is_action_pressed("move_run") and player.energy.current_energy > 5.0:
 			transitioned.emit("../run", {})
 		else:
 			transitioned.emit("../move", {})

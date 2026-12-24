@@ -17,7 +17,7 @@ func physics_update(_delta: float) -> void:
 		transitioned.emit("../idle", {})
 		return
 	
-	if Input.is_action_pressed("move_run") and player.stamina.current_stamina > 5.0:
+	if Input.is_action_pressed("move_run") and player.energy.current_energy > 5.0:
 		transitioned.emit("../run", {})
 		return
 	
