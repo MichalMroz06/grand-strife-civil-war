@@ -29,6 +29,16 @@ extends CanvasLayer
 
 @onready var selected_placeholder: TextureRect
 
+@export var morning_texture: Texture2D = preload("uid://c4px0v8xbprty")
+@export var noon_texture: Texture2D = preload("uid://ks03mik7ggxf")
+@export var evening_texture: Texture2D = preload("uid://d1vkjom1b1jn8")
+@export var midnight_texture: Texture2D = preload("uid://cgefrq6sne3am")
+
+@export var fade_duration: float = 0.6
+
+@onready var current_time_icon: TextureRect = $time_section_container/time_icon/current_time_icon
+@onready var next_time_icon: TextureRect = $time_section_container/time_icon/next_time_icon
+
 @export var player: Player
 
 @export var current_slot: Control
@@ -48,6 +58,9 @@ const POISON = preload("uid://dvjl71q8sfpkh")
 const STUNNED = preload("uid://bklpcx7aywop4")
 const THIRST = preload("uid://qi1h2m43xcf5")
 const WEAKNESS = preload("uid://4oohrmhpoiw1")
+
+var tween: Tween
+var current_period: int = -1
 
 var current_effects: Array[String] = ["effect_01", "effect_02", "effect_03", "effect_04", "effect_05", "effect_06", "effect_07", "effect_08", "effect_09"]
 var effects_textures: Dictionary = {"effect_01": BLEEDING, "effect_02": BOROKEN_ARMOR, "effect_03": BROKEN_BONE,  "effect_04": BROKEN_WEAPON, "effect_05": HUNGER, "effect_06": POISON, "effect_07": STUNNED, "effect_08": THIRST, "effect_09": WEAKNESS}
@@ -83,6 +96,12 @@ func _ready() -> void:
 	if player.thirst:
 		player.thirst.thirst_changed.connect(on_thirst_changed)
 		on_thirst_changed(player.thirst.current_thirst, player.thirst.max_thirst)
+	
+	next_time_icon.modulate.a = 0.0
+	next_time_icon.texture = null
+
+	TimeManager.hour_changed.connect(on_hour_changed)
+	sync_period_for_hour(TimeManager.current_hour_int, true)
 	
 	select_slot(selected_index)
 	
@@ -164,6 +183,75 @@ func select_slot(index: int) -> void:
 	selected_placeholder.offset_top = -18.0
 	selected_placeholder.offset_right = 18.0
 	selected_placeholder.offset_bottom = 18.0
+
+
+func on_hour_changed(new_hour: int) -> void:
+	sync_period_for_hour(new_hour, false)
+
+func sync_period_for_hour(hour: int, instant: bool) -> void:
+	var period := hour_to_period(posmod(hour, 24))
+	if period == current_period and current_time_icon.texture != null:
+		return
+	
+	var target_texture := texture_for_period(period)
+	current_period = period
+	
+	if instant or fade_duration <= 0.0 or current_time_icon.texture == null:
+		kill_tween()
+		current_time_icon.texture = target_texture
+		current_time_icon.modulate.a = 1.0
+		next_time_icon.texture = null
+		next_time_icon.modulate.a = 0.0
+		return
+	
+	fade_to_texture(target_texture)
+
+func fade_to_texture(target_texture: Texture2D) -> void:
+	kill_tween()
+	
+	next_time_icon.texture = target_texture
+	next_time_icon.modulate.a = 0.0
+	
+	tween = create_tween()
+	tween.set_parallel(true)
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	
+	tween.tween_property(current_time_icon, "modulate:a", 0.0, fade_duration)
+	tween.tween_property(next_time_icon, "modulate:a", 1.0, fade_duration)
+	
+	tween.chain().tween_callback(finish_fade)
+
+func finish_fade() -> void:
+	current_time_icon.texture = next_time_icon.texture
+	current_time_icon.modulate.a = 1.0
+	next_time_icon.texture = null
+	next_time_icon.modulate.a = 0.0
+
+func kill_tween() -> void:
+	if tween != null and tween.is_valid():
+		tween.kill()
+		tween = null
+
+func hour_to_period(hour: int) -> int:
+	if hour >= 6 and hour < 12:
+		return 0
+	if hour >= 12 and hour < 18:
+		return 1
+	if hour >= 18 and hour < 24:
+		return 2
+	return 3
+
+func texture_for_period(period: int) -> Texture2D:
+	match period:
+		0:
+			return morning_texture
+		1:
+			return noon_texture
+		2:
+			return evening_texture
+		_:
+			return midnight_texture
 
 
 func update_effects_grid(effects_array: Array[String]) -> void:
