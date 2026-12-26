@@ -20,6 +20,9 @@ extends CanvasLayer
 @onready var item_slot_08: Control = $item_selection_container/grid_container/item_slot_08
 @onready var item_slot_09: Control = $item_selection_container/grid_container/item_slot_09
 @onready var item_slot_10: Control = $item_selection_container/grid_container/item_slot_10
+@onready var item_selected_info_container: Control = $item_selected_info_container
+@onready var item_title_lbl: Label = $item_selected_info_container/item_title_lbl
+@onready var item_description_lbl: Label = $item_selected_info_container/item_description_lbl
 
 @onready var effect_info_section: Control = $effects_container/effect_info_section
 @onready var effect_name_lbl: Label = $effects_container/effect_info_section/effect_name_lbl
@@ -59,11 +62,40 @@ const STUNNED = preload("uid://bklpcx7aywop4")
 const THIRST = preload("uid://qi1h2m43xcf5")
 const WEAKNESS = preload("uid://4oohrmhpoiw1")
 
+const MONEY = preload("uid://4nsmh0rook2p")
+const TRAINING_SWORD = preload("uid://ddr1he7j02uab")
+const LEATHER_ARMOR = preload("uid://ct1b7w3raxgen")
+const APPLE = preload("uid://48tf0ebkcevl")
+const WATERSKIN = preload("uid://hailbs12glyr")
+const HEALTH_POTION = preload("uid://c6vgen8eyrjqi")
+
+var item_slots: Array[Control]
+var current_items_grid: Array[String] = ["item_01", "item_02", "item_03", "item_04", "item_05", "item_06"]
+var items_texture: Dictionary = {
+	"item_01": MONEY,
+	"item_02": TRAINING_SWORD,
+	"item_03": LEATHER_ARMOR,
+	"item_04": APPLE,
+	"item_05": WATERSKIN,
+	"item_06": HEALTH_POTION
+}
+var item_data: Dictionary
+
 var tween: Tween
 var current_period: int = -1
 
 var current_effects: Array[String] = ["effect_01", "effect_02", "effect_03", "effect_04", "effect_05", "effect_06", "effect_07", "effect_08", "effect_09"]
-var effects_textures: Dictionary = {"effect_01": BLEEDING, "effect_02": BOROKEN_ARMOR, "effect_03": BROKEN_BONE,  "effect_04": BROKEN_WEAPON, "effect_05": HUNGER, "effect_06": POISON, "effect_07": STUNNED, "effect_08": THIRST, "effect_09": WEAKNESS}
+var effects_textures: Dictionary = {
+	"effect_01": BLEEDING,
+	"effect_02": BOROKEN_ARMOR,
+	"effect_03": BROKEN_BONE,
+	"effect_04": BROKEN_WEAPON,
+	"effect_05": HUNGER,
+	"effect_06": POISON,
+	"effect_07": STUNNED,
+	"effect_08": THIRST,
+	"effect_09": WEAKNESS
+}
 
 func _ready() -> void:
 	if player == null:
@@ -102,6 +134,10 @@ func _ready() -> void:
 
 	TimeManager.hour_changed.connect(on_hour_changed)
 	sync_period_for_hour(TimeManager.current_hour_int, true)
+	
+	set_items_list()
+	item_slots = [item_slot_01, item_slot_02, item_slot_03, item_slot_04, item_slot_05, item_slot_06, item_slot_07, item_slot_08, item_slot_09, item_slot_10]
+	set_item_slots()
 	
 	select_slot(selected_index)
 	
@@ -183,6 +219,50 @@ func select_slot(index: int) -> void:
 	selected_placeholder.offset_top = -18.0
 	selected_placeholder.offset_right = 18.0
 	selected_placeholder.offset_bottom = 18.0
+
+func set_items_list() -> void:
+	var json_file = Func.read_json_file("res://common/data/items/items.json", {})
+	
+	for i in json_file:
+		item_data.merge({str(i): json_file[i]})
+
+func set_item_slots() -> void:
+	for j in range(current_items_grid.size()):
+		var slot: Control = item_slots[j]
+		slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		slot.mouse_entered.connect(on_item_slot_mouse_entered.bind(current_items_grid[j], TranslationServer.get_locale()))
+		slot.mouse_exited.connect(on_item_slot_mouse_exited)
+		
+		var existing := slot.get_node_or_null("item_texture")
+		if existing != null:
+			existing.queue_free()
+		
+		if j >= current_items_grid.size():
+			continue
+		
+		var item_id: String = current_items_grid[j]
+		if not items_texture.has(item_id):
+			continue
+	
+		var item_texture: TextureRect = TextureRect.new()
+		item_texture.name = "item_texture"
+		item_texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		item_texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		item_texture.anchor_left = 0.15
+		item_texture.anchor_top = 0.15
+		item_texture.anchor_right = 0.85
+		item_texture.anchor_bottom = 0.85
+		item_texture.texture = items_texture[item_id]
+		slot.add_child(item_texture)
+
+func on_item_slot_mouse_entered(item_slot: String, current_lang: String) -> void:
+	var language = current_lang.split("_")[0]
+	item_title_lbl.text = item_data[item_slot][str("name_" + language)].capitalize()
+	item_description_lbl.text = item_data[item_slot][str("describtion_" + language)]
+	item_selected_info_container.visible = true
+
+func on_item_slot_mouse_exited() -> void:
+	item_selected_info_container.visible = false
 
 
 func on_hour_changed(new_hour: int) -> void:

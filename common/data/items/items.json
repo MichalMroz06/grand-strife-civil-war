@@ -1,0 +1,75 @@
+{
+    "item_01": {
+        "name_en": "money",
+        "name_pl": "pieniądze",
+        "describtion_en": "Currency to buy anything you want",
+        "describtion_pl": "Waluta, którą możesz kupować wszystko co chcesz",
+        "type": "currency"
+    },
+    "item_02": {
+        "name_en": "debug_sword",
+        "name_pl": "debug_sword",
+        "describtion_en": "Debug sword for testing and development",
+        "describtion_pl": "Debug miecz do testowania i rozwoju gry",
+        "type": ["weapon", "melee"],
+        "tier": "masterwork",
+        "base_cost": 10,
+        "stats": {
+            "damage": 50,
+            "speed": 0.5,
+            "base_durability": 100
+        }
+    },
+    "item_03": {
+        "name_en": "debug_armor",
+        "name_pl": "debug_armor",
+        "describtion_en": "Debug armor for testing and development",
+        "describtion_pl": "Debug pancerz do testowania i rozwoju gry",
+        "type": ["armor", "plate"],
+        "tier": "masterwork",
+        "base_cost": 20,
+        "stats": {
+            "armor": 10,
+            "weight": 3,
+            "base_durability": 100
+        }
+    },
+    "item_04": {
+        "name_en": "debug_apple",
+        "name_pl": "debug_apple",
+        "describtion_en": "Debug apple for testing and development",
+        "describtion_pl": "Debug jabłko do testowania i rozwoju gry",
+        "type": ["consumable", "food"],
+        "base_cost": 2,
+        "stats": {
+            "hunger_regen": 25,
+            "thirst_regen": 10
+        }
+    },
+    "item_05": {
+        "name_en": "debug_waterskin",
+        "name_pl": "debug_waterskin",
+        "describtion_en": "Debug waterskin for testing and development",
+        "describtion_pl": "Debug manierka do testowania i rozwoju gry",
+        "type": ["consumable", "drink"],
+        "base_cost": 3,
+        "stats": {
+            "hunger_regen": 0,
+            "thirst_regen": 50
+        }
+    },
+    "item_06": {
+        "name_en": "debug_potion",
+        "name_pl": "debug_potion",
+        "describtion_en": "Debug potion for testing and development",
+        "describtion_pl": "Debug eliksir do testowania i rozwoju gry",
+        "type": ["consumable", "potion"],
+        "quality": "masterwork",
+        "base_cost": 50,
+        "stats": {
+            "health_regen_instant": 50,
+            "health_regen": 10,
+            "regen_time": 5
+        }
+    }
+}

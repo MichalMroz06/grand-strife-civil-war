@@ -666,6 +666,53 @@ size_flags_vertical = 4
 texture = ExtResource("5_ujan1")
 expand_mode = 1
 
+[node name="item_selected_info_container" type="Control" parent="." unique_id=454678087]
+visible = false
+layout_mode = 3
+anchor_left = 0.02
+anchor_top = 0.6
+anchor_right = 0.22
+anchor_bottom = 0.76
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="panel_texture" type="NinePatchRect" parent="item_selected_info_container" unique_id=1554748855]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("25_sa412")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+
+[node name="item_title_lbl" type="Label" parent="item_selected_info_container" unique_id=844841082]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.02
+anchor_right = 1.0
+anchor_bottom = -0.02
+offset_bottom = 23.0
+grow_horizontal = 2
+theme = ExtResource("21_2x8qg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="item_description_lbl" type="Label" parent="item_selected_info_container" unique_id=950432447]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.42
+anchor_right = 0.94
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("26_3itey")
+autowrap_mode = 3
+
 [node name="item_selection_container" type="Control" parent="." unique_id=1177622338]
 layout_mode = 3
 anchor_left = 0.2
@@ -704,17 +751,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_uuhsi")
 
-[node name="item_texture" type="TextureRect" parent="item_selection_container/grid_container/item_slot_01" unique_id=1893218359]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.15
-anchor_right = 0.85
-anchor_bottom = 0.85
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
-
 [node name="item_keybind_lbl" type="Label" parent="item_selection_container/grid_container/item_slot_01" unique_id=1205253623]
 layout_mode = 1
 anchors_preset = -1
@@ -741,17 +777,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_uuhsi")
-
-[node name="item_texture" type="TextureRect" parent="item_selection_container/grid_container/item_slot_02" unique_id=1616360488]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.15
-anchor_right = 0.85
-anchor_bottom = 0.85
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
 
 [node name="item_keybind_lbl" type="Label" parent="item_selection_container/grid_container/item_slot_02" unique_id=1737054197]
 layout_mode = 1
@@ -780,17 +805,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_uuhsi")
 
-[node name="item_texture" type="TextureRect" parent="item_selection_container/grid_container/item_slot_03" unique_id=560813090]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.15
-anchor_right = 0.85
-anchor_bottom = 0.85
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
-
 [node name="item_keybind_lbl" type="Label" parent="item_selection_container/grid_container/item_slot_03" unique_id=1127090721]
 layout_mode = 1
 anchors_preset = -1
@@ -817,17 +831,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_uuhsi")
-
-[node name="item_texture" type="TextureRect" parent="item_selection_container/grid_container/item_slot_04" unique_id=272121738]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.15
-anchor_right = 0.85
-anchor_bottom = 0.85
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
 
 [node name="item_keybind_lbl" type="Label" parent="item_selection_container/grid_container/item_slot_04" unique_id=1793240999]
 layout_mode = 1
@@ -856,17 +859,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_uuhsi")
 
-[node name="item_texture" type="TextureRect" parent="item_selection_container/grid_container/item_slot_05" unique_id=1715482529]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.15
-anchor_right = 0.85
-anchor_bottom = 0.85
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
-
 [node name="item_keybind_lbl" type="Label" parent="item_selection_container/grid_container/item_slot_05" unique_id=1609307697]
 layout_mode = 1
 anchors_preset = -1
@@ -893,17 +885,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_uuhsi")
-
-[node name="item_texture" type="TextureRect" parent="item_selection_container/grid_container/item_slot_06" unique_id=1729273289]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.15
-anchor_right = 0.85
-anchor_bottom = 0.85
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
 
 [node name="item_keybind_lbl" type="Label" parent="item_selection_container/grid_container/item_slot_06" unique_id=320080497]
 layout_mode = 1
@@ -932,17 +913,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_uuhsi")
 
-[node name="item_texture" type="TextureRect" parent="item_selection_container/grid_container/item_slot_07" unique_id=957341227]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.15
-anchor_right = 0.85
-anchor_bottom = 0.85
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
-
 [node name="item_keybind_lbl" type="Label" parent="item_selection_container/grid_container/item_slot_07" unique_id=1406482974]
 layout_mode = 1
 anchors_preset = -1
@@ -969,17 +939,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_uuhsi")
-
-[node name="item_texture" type="TextureRect" parent="item_selection_container/grid_container/item_slot_08" unique_id=598403813]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.15
-anchor_right = 0.85
-anchor_bottom = 0.85
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
 
 [node name="item_keybind_lbl" type="Label" parent="item_selection_container/grid_container/item_slot_08" unique_id=504267495]
 layout_mode = 1
@@ -1008,17 +967,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_uuhsi")
 
-[node name="item_texture" type="TextureRect" parent="item_selection_container/grid_container/item_slot_09" unique_id=964731398]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.15
-anchor_right = 0.85
-anchor_bottom = 0.85
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
-
 [node name="item_keybind_lbl" type="Label" parent="item_selection_container/grid_container/item_slot_09" unique_id=248387388]
 layout_mode = 1
 anchors_preset = -1
@@ -1045,17 +993,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_uuhsi")
-
-[node name="item_texture" type="TextureRect" parent="item_selection_container/grid_container/item_slot_10" unique_id=1367444830]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.15
-anchor_right = 0.85
-anchor_bottom = 0.85
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
 
 [node name="item_keybind_lbl" type="Label" parent="item_selection_container/grid_container/item_slot_10" unique_id=425067383]
 layout_mode = 1
@@ -1306,6 +1243,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="effect_info_section" type="Control" parent="effects_container" unique_id=41182402]
 visible = false
