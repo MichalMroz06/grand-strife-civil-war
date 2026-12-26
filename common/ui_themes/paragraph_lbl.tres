@@ -4,7 +4,7 @@
 
 [resource]
 Label/colors/font_color = Color(0.5, 0.5, 0.5, 1)
-Label/font_sizes/font_size = 10
+Label/font_sizes/font_size = 8
 Label/fonts/font = ExtResource("1_ig2cg")
 RichTextLabel/colors/default_color = Color(0.5, 0.5, 0.5, 1)
 RichTextLabel/font_sizes/bold_font_size = 8

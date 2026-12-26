@@ -142,7 +142,7 @@ selected_item_10={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://common/translations/main_menu_translations.en.translation", "res://common/translations/main_menu_translations.pl.translation")
+locale/translations=PackedStringArray("res://common/translations/main_menu_translations.en.translation", "res://common/translations/main_menu_translations.pl.translation", "res://common/translations/hud_translations.en.translation", "res://common/translations/hud_translations.pl.translation")
 
 [physics]
 

@@ -18,19 +18,15 @@
 [ext_resource type="Texture2D" uid="uid://bpr0iuu0bv5ks" path="res://assets/ui/hud/bars/thirst_bar.png" id="16_uuhsi"]
 [ext_resource type="Texture2D" uid="uid://82jjx47hxbjb" path="res://assets/ui/hud/placeholders/item_placeholder.png" id="17_uuhsi"]
 [ext_resource type="Theme" uid="uid://cbm3xa867h522" path="res://common/ui_themes/item_keybind_lbl.tres" id="18_w4kr7"]
+[ext_resource type="Texture2D" uid="uid://dh70l7kjemcos" path="res://assets/ui/hud/placeholders/common_background.png" id="19_05yll"]
+[ext_resource type="Texture2D" uid="uid://c4px0v8xbprty" path="res://assets/ui/hud/icons/time_icons/morning_icon.png" id="19_hgmh7"]
+[ext_resource type="Texture2D" uid="uid://bx5krsi3gucv4" path="res://assets/ui/hud/icons/time_icons/day_time_border.png" id="20_1sxut"]
+[ext_resource type="Theme" uid="uid://2lmkqmj0ljkf" path="res://common/ui_themes/header_lbl.tres" id="21_2x8qg"]
+[ext_resource type="Texture2D" uid="uid://r2xpqbn7b5pp" path="res://assets/ui/hud/placeholders/chain.png" id="21_nqan4"]
+[ext_resource type="Theme" uid="uid://b6o3xdbg6vg7o" path="res://common/ui_themes/day_lbl.tres" id="22_3f2nh"]
 
 [node name="hud" type="CanvasLayer" unique_id=1896244036]
 script = ExtResource("1_0i6bt")
-
-[node name="time_lbl" type="Label" parent="." unique_id=1153697679]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 23.0
-grow_horizontal = 0
-text = "00:00"
-horizontal_alignment = 2
 
 [node name="stats_bar_container" type="Control" parent="." unique_id=1404442209]
 custom_minimum_size = Vector2(128, 80)
@@ -1072,3 +1068,218 @@ theme = ExtResource("18_w4kr7")
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="time_section_container" type="Control" parent="." unique_id=2045478621]
+layout_mode = 3
+anchor_left = 0.8
+anchor_right = 1.0
+anchor_bottom = 0.2
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="time_placeholder" type="Control" parent="time_section_container" unique_id=501717594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="time_placeholder_background" type="TextureRect" parent="time_section_container/time_placeholder" unique_id=554256824]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22
+anchor_top = 0.16
+anchor_right = 0.8
+anchor_bottom = 0.44
+offset_right = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("19_05yll")
+expand_mode = 1
+
+[node name="time_placeholder_left" type="TextureRect" parent="time_section_container/time_placeholder" unique_id=1118968924]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.3
+anchor_right = 0.2
+anchor_bottom = 0.3
+offset_top = -20.0
+offset_right = 40.000004
+offset_bottom = 20.0
+grow_vertical = 2
+texture = ExtResource("3_o60on")
+expand_mode = 1
+
+[node name="time_placeholder_center" type="TextureRect" parent="time_section_container/time_placeholder" unique_id=14058527]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.55
+anchor_top = 0.3
+anchor_right = 0.6
+anchor_bottom = 0.3
+offset_left = -19.999977
+offset_top = -20.0
+offset_right = 20.000023
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_yyvt1")
+
+[node name="time_lbl" type="Label" parent="time_section_container/time_placeholder" unique_id=1310127407]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.3
+anchor_right = 0.3
+anchor_bottom = 0.3
+offset_left = 2.2888184e-05
+offset_top = -11.5
+offset_right = 40.000023
+offset_bottom = 11.5
+grow_vertical = 2
+theme = ExtResource("21_2x8qg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="day_info" type="Control" parent="time_section_container" unique_id=116712143]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="chain_right" type="TextureRect" parent="time_section_container/day_info" unique_id=1125320623]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_top = 0.6
+anchor_right = 0.85
+anchor_bottom = 0.7
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("21_nqan4")
+expand_mode = 1
+
+[node name="chain_left" type="TextureRect" parent="time_section_container/day_info" unique_id=2065937743]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.65
+anchor_top = 0.6
+anchor_right = 0.7
+anchor_bottom = 0.7
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("21_nqan4")
+expand_mode = 1
+
+[node name="time_placeholder_background" type="TextureRect" parent="time_section_container/day_info" unique_id=152080185]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.627
+anchor_top = 0.69
+anchor_right = 0.87
+anchor_bottom = 0.79
+offset_right = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("19_05yll")
+expand_mode = 1
+
+[node name="day_placeholder_left" type="TextureRect" parent="time_section_container/day_info" unique_id=1225152857]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.62
+anchor_top = 0.68
+anchor_right = 0.7
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_o60on")
+expand_mode = 1
+
+[node name="day_placeholder_center" type="TextureRect" parent="time_section_container/day_info" unique_id=234065820]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.69
+anchor_top = 0.68
+anchor_right = 0.8
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_yyvt1")
+expand_mode = 1
+
+[node name="day_placeholder_right" type="TextureRect" parent="time_section_container/day_info" unique_id=1373478665]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_top = 0.68
+anchor_right = 0.88
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_ujan1")
+expand_mode = 1
+
+[node name="day_lbl" type="Label" parent="time_section_container/day_info" unique_id=301352802]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.64
+anchor_top = 0.69
+anchor_right = 1.5
+anchor_bottom = 0.79
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("22_3f2nh")
+text = "HUD_TIME_SECTION_DAY"
+vertical_alignment = 1
+
+[node name="day_number_lbl" type="Label" parent="time_section_container/day_info" unique_id=507862802]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.627
+anchor_top = 0.694
+anchor_right = 0.85
+anchor_bottom = 0.79
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("22_3f2nh")
+text = "99"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="time_icon" type="Control" parent="time_section_container" unique_id=1199044104]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="time_icon" type="TextureRect" parent="time_section_container/time_icon" unique_id=1465708654]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.92
+anchor_top = 0.08
+anchor_right = 0.92
+anchor_bottom = 0.08
+offset_left = -64.0
+offset_bottom = 64.0
+grow_horizontal = 0
+texture = ExtResource("19_hgmh7")
+
+[node name="day_time_border" type="TextureRect" parent="time_section_container/time_icon" unique_id=463396748]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.92
+anchor_top = 0.08
+anchor_right = 0.92
+anchor_bottom = 0.08
+offset_left = -64.0
+offset_bottom = 64.0
+grow_horizontal = 0
+texture = ExtResource("20_1sxut")

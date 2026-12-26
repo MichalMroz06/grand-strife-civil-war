@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-@onready var time_lbl: Label = $time_lbl
+@onready var time_lbl: Label = $time_section_container/time_placeholder/time_lbl
 
 @onready var hp_bar: TextureProgressBar = $stats_bar_container/vertical_container/health_bar/horizontal_container/bar/health_bar
 @onready var mana_bar: TextureProgressBar = $stats_bar_container/vertical_container/mana_bar/horizontal_container/bar/mana_bar
