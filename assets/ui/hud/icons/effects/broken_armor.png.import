@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxh1nn7qd1x4h"
-path="res://.godot/imported/thirst_ico.png-11d927e0799751ba34cd1bc8784c588b.ctex"
+uid="uid://o6r21rxvalbg"
+path="res://.godot/imported/broken_armor.png-0b3fae90482012e128f1ca264ca4eed6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/hud/icons/thirst_ico.png"
-dest_files=["res://.godot/imported/thirst_ico.png-11d927e0799751ba34cd1bc8784c588b.ctex"]
+source_file="res://assets/ui/hud/icons/effects/broken_armor.png"
+dest_files=["res://.godot/imported/broken_armor.png-0b3fae90482012e128f1ca264ca4eed6.ctex"]
 
 [params]
 

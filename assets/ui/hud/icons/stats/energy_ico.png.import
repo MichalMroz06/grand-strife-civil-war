@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cask32swv16en"
-path="res://.godot/imported/heart_ico.png-0adec845dbce8bac60f0edf5c4b229e7.ctex"
+uid="uid://8m3efq5xci01"
+path="res://.godot/imported/energy_ico.png-e635fad87dd343d68a5c23386140b29b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/hud/icons/heart_ico.png"
-dest_files=["res://.godot/imported/heart_ico.png-0adec845dbce8bac60f0edf5c4b229e7.ctex"]
+source_file="res://assets/ui/hud/icons/stats/energy_ico.png"
+dest_files=["res://.godot/imported/energy_ico.png-e635fad87dd343d68a5c23386140b29b.ctex"]
 
 [params]
 

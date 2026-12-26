@@ -1,2 +1,20 @@
 keys,en,pl
 HUD_TIME_SECTION_DAY,Day:,Dzień:
+HUD_EFFECTS_EFFECT_01_TITTLE,Bleeding,Krwawienie
+HUD_EFFECTS_EFFECT_01_DESCRIPTION,"This effect hurt you in time so better treat it with bandage to stop bleeding.","Ten efekt zadaje ci obrażenia w czasie, więc lepiej zatrzymaj krwawienie bandażami."
+HUD_EFFECTS_EFFECT_02_TITTLE,Broken Armor,Przebicie Pancerza
+HUD_EFFECTS_EFFECT_02_DESCRIPTION,"This means that your armor is not as effective as in past, so fix it.","Oznacza to, że twój pancerz nie jest tak efektywny jak wcześniej, więc go napraw."
+HUD_EFFECTS_EFFECT_03_TITTLE,Broken Bone,Złamane Kości
+HUD_EFFECTS_EFFECT_03_DESCRIPTION,"Broken bones slows you down, you can treat it with potions or just go to surgeon.","Złamane kości cię spowalniają, możesz je leczyć za pomocą eliksirów, bądź po prostu u cyrulika."
+HUD_EFFECTS_EFFECT_04_TITTLE,Broken Weapon,Zniszczona Broń
+HUD_EFFECTS_EFFECT_04_DESCRIPTION,"This means that your weapon is not as effective as in past, so fix it.","Oznacza to, że twója broń nie jest tak efektywny jak wcześniej, więc go napraw."
+HUD_EFFECTS_EFFECT_05_TITTLE,Hunger,Głód
+HUD_EFFECTS_EFFECT_05_DESCRIPTION,"Just eat something!","Po prostu coś zjedz!"
+HUD_EFFECTS_EFFECT_06_TITTLE,Poison,Zatrucie
+HUD_EFFECTS_EFFECT_06_DESCRIPTION,"This effect hurt you in time, so either wait to the end of it or drink curring potion.","Ten efekt zadaje ci obrażenia w czasie, więc albo go przeczekaj, albo wypij miksturę leczniczą."
+HUD_EFFECTS_EFFECT_07_TITTLE,Stunned,Ogłuszenie
+HUD_EFFECTS_EFFECT_07_DESCRIPTION,"During this effect you are vulnurable to every attack so just better dash from them.","Podczas tego efektu jest podatny na wszystkie ataki, więc po prostu je omijaj."
+HUD_EFFECTS_EFFECT_08_TITTLE,Thirst,Pragnienie
+HUD_EFFECTS_EFFECT_08_DESCRIPTION,"Just drink something!","Po prostu coś wypij!"
+HUD_EFFECTS_EFFECT_09_TITTLE,Weakness,Słabość
+HUD_EFFECTS_EFFECT_09_DESCRIPTION,"Weakness slows you down, so go to sleep or drink some energy potions.","Słabość cię spowalnia, więc albo idź do spania, albo wypij energetyczną miksturę."

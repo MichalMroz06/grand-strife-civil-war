@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tc1704gjpma0"
-path="res://.godot/imported/mana_ico.png-3a6260ec3a9c285686aacc69b9f27038.ctex"
+uid="uid://bikt6lo0kltcf"
+path="res://.godot/imported/hunger_ico.png-8137a8dec191d37068c7cbd810a9083e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/hud/icons/mana_ico.png"
-dest_files=["res://.godot/imported/mana_ico.png-3a6260ec3a9c285686aacc69b9f27038.ctex"]
+source_file="res://assets/ui/hud/icons/stats/hunger_ico.png"
+dest_files=["res://.godot/imported/hunger_ico.png-8137a8dec191d37068c7cbd810a9083e.ctex"]
 
 [params]
 

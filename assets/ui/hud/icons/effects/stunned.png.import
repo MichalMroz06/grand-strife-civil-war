@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8m3efq5xci01"
-path="res://.godot/imported/energy_ico.png-46c8e5acc444d86d505d7e2ef778b8ed.ctex"
+uid="uid://bklpcx7aywop4"
+path="res://.godot/imported/stunned.png-554dfe4ea0c4a05e98f9149238dc148b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/hud/icons/energy_ico.png"
-dest_files=["res://.godot/imported/energy_ico.png-46c8e5acc444d86d505d7e2ef778b8ed.ctex"]
+source_file="res://assets/ui/hud/icons/effects/stunned.png"
+dest_files=["res://.godot/imported/stunned.png-554dfe4ea0c4a05e98f9149238dc148b.ctex"]
 
 [params]
 
