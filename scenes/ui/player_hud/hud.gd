@@ -96,6 +96,7 @@ var effects_textures: Dictionary = {
 	"effect_08": THIRST,
 	"effect_09": WEAKNESS
 }
+var effect_data: Dictionary
 
 func _ready() -> void:
 	if player == null:
@@ -135,37 +136,38 @@ func _ready() -> void:
 	TimeManager.hour_changed.connect(on_hour_changed)
 	sync_period_for_hour(TimeManager.current_hour_int, true)
 	
-	set_items_list()
+	set_item_list()
 	item_slots = [item_slot_01, item_slot_02, item_slot_03, item_slot_04, item_slot_05, item_slot_06, item_slot_07, item_slot_08, item_slot_09, item_slot_10]
 	set_item_slots()
 	
 	select_slot(selected_index)
 	
+	set_effect_list()
 	update_effects_grid(current_effects)
 
 func _physics_process(delta: float) -> void:
 	time_lbl.text = TimeManager.get_paused_time_formatted()
 
-func _update_bar(bar: TextureProgressBar, current: float, max_value: float) -> void:
+func update_bar(bar: TextureProgressBar, current: float, max_value: float) -> void:
 	if bar == null:
 		return
 	bar.max_value = max_value
 	bar.value = current
 
 func on_health_changed(current: float, max_value: float) -> void:
-	_update_bar(hp_bar, current, max_value)
+	update_bar(hp_bar, current, max_value)
 
 func on_mana_changed(current: float, max_value: float) -> void:
-	_update_bar(mana_bar, current, max_value)
+	update_bar(mana_bar, current, max_value)
 	
 func on_energy_changed(current: float, max_value: float) -> void:
-	_update_bar(energy_bar, current, max_value)
+	update_bar(energy_bar, current, max_value)
 
 func on_hunger_changed(current: float, max_value: float) -> void:
-	_update_bar(hunger_bar, current, max_value)
+	update_bar(hunger_bar, current, max_value)
 
 func on_thirst_changed(current: float, max_value: float) -> void:
-	_update_bar(thirst_bar, current, max_value)
+	update_bar(thirst_bar, current, max_value)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -220,7 +222,7 @@ func select_slot(index: int) -> void:
 	selected_placeholder.offset_right = 18.0
 	selected_placeholder.offset_bottom = 18.0
 
-func set_items_list() -> void:
+func set_item_list() -> void:
 	var json_file = Func.read_json_file("res://common/data/items/items.json", {})
 	
 	for i in json_file:
@@ -334,14 +336,20 @@ func texture_for_period(period: int) -> Texture2D:
 			return midnight_texture
 
 
+func set_effect_list() -> void:
+	var json_file = Func.read_json_file("res://common/data/effects/effects.json", {})
+	
+	for i in json_file:
+		effect_data.merge({str(i): json_file[i]})
+
 func update_effects_grid(effects_array: Array[String]) -> void:
 	for i in len(effects_array):
 		var effect_control: Control = Control.new()
 		effect_control.name = "effect_%02d" % (i+1)
 		effect_control.custom_minimum_size = Vector2(32.0, 32.0)
 		effect_control.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		effect_control.mouse_entered.connect(hover_effect.bind(effects_array[i], false))
-		effect_control.mouse_exited.connect(hover_effect.bind(effects_array[i], true))
+		effect_control.mouse_entered.connect(hover_effect.bind(effects_array[i], TranslationServer.get_locale(), false))
+		effect_control.mouse_exited.connect(hover_effect.bind(effects_array[i], TranslationServer.get_locale(), true))
 		
 		var effect_texture: TextureRect = TextureRect.new()
 		effect_texture.name = "effect_icon"
@@ -351,9 +359,10 @@ func update_effects_grid(effects_array: Array[String]) -> void:
 		effect_control.add_child(effect_texture)
 		effects_grid_container.add_child(effect_control)
 
-func hover_effect(effect_id: String, current_state: bool) -> void:
+func hover_effect(effect_id: String, current_lang: String, current_state: bool) -> void:
+	var language = current_lang.split("_")[0]
+	effect_name_lbl.text = effect_data[effect_id][str("name_" + language)].capitalize()
+	effect_description_lbl.text = effect_data[effect_id][str("describtion_" + language)]
+	
 	effect_info_section.visible = !current_state
 	current_state = !current_state
-	
-	effect_name_lbl.text = "HUD_EFFECTS_%s_TITTLE" % effect_id.to_upper()
-	effect_description_lbl.text = "HUD_EFFECTS_%s_DESCRIPTION" % effect_id.to_upper()

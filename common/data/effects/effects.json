@@ -1,0 +1,107 @@
+{
+    "effect_01": {
+        "name_en": "bleeding",
+        "name_pl": "krwawienie",
+        "describtion_en": "This effect hurt you in time so better treat it with bandage to stop bleeding.",
+        "describtion_pl": "Ten efekt zadaje ci obrażenia w czasie, więc lepiej zatrzymaj krwawienie bandażami.",
+        "type": 0,
+        "impact": {
+            "duration_time": 5,
+            "hurt": 2
+        }
+    },
+    "effect_02": {
+        "name_en": "broken_armor",
+        "name_pl": "przebita_zbroja",
+        "describtion_en": "This means that your armor is not as effective as in past, so fix it.",
+        "describtion_pl": "Oznacza to, że twój pancerz nie jest tak efektywny jak wcześniej, więc go napraw.",
+        "type": 0,
+        "impact": {
+            "duration_time": -1,
+            "armor": 0.2
+        }
+    },
+    "effect_03": {
+        "name_en": "broken_bone",
+        "name_pl": "złamane_kości",
+        "describtion_en": "Broken bones slows you down, you can treat it with potions or just go to surgeon.",
+        "describtion_pl": "Złamane kości cię spowalniają, możesz je leczyć za pomocą eliksirów, bądź po prostu u cyrulika.",
+        "type": 0,
+        "impact": {
+            "duration_time": -1,
+            "speed": 0.5,
+            "damage": 0.3
+        }
+    },
+    "effect_04": {
+        "name_en": "broken_weapon",
+        "name_pl": "zniszczona_broń",
+        "describtion_en": "This means that your weapon is not as effective as in past, so fix it.",
+        "describtion_pl": "Oznacza to, że twója broń nie jest tak efektywna jak wcześniej, więc ją napraw.",
+        "type": 0,
+        "impact": {
+            "duration_time": -1,
+            "demage": 0.2
+        }
+    },
+    "effect_05": {
+        "name_en": "hunger",
+        "name_pl": "głód",
+        "describtion_en": "Just eat something!",
+        "describtion_pl": "Po prostu coś zjedz!",
+        "type": 0,
+        "impact": {
+            "duration_time": -1,
+            "hurt": 10,
+            "speed": 0.8,
+            "damage": 0.6,
+            "max_health": 0.8
+        }
+    },
+    "effect_06": {
+        "name_en": "poison",
+        "name_pl": "zatrucie",
+        "describtion_en": "This effect hurt you in time, so either wait to the end of it or drink curring potion.",
+        "describtion_pl": "Ten efekt zadaje ci obrażenia w czasie, więc albo go przeczekaj, albo wypij miksturę leczniczą.",
+        "type": 0,
+        "impact": {
+            "duration_time": 10,
+            "hurt": 5,
+            "armor": 0.7
+        }
+    },
+    "effect_07": {
+        "name_en": "stunned",
+        "name_pl": "ogłuszenie",
+        "describtion_en": "During this effect you are vulnurable to every attack so just better dash from them.",
+        "describtion_pl": "Podczas tego efektu jest podatny na wszystkie ataki, więc po prostu je omijaj.",
+        "type": 0,
+        "impact": {
+            "duration_time": 5,
+            "movement": 0
+        }
+    },
+    "effect_08": {
+        "name_en": "thirst",
+        "name_pl": "pragnienie",
+        "describtion_en": "Just drink something!",
+        "describtion_pl": "Po prostu coś wypij!",
+        "type": 0,
+        "impact": {
+            "duration_time": -1,
+            "armor": 0
+        }
+    },
+    "effect_09": {
+        "name_en": "weakness",
+        "name_pl": "słabość",
+        "describtion_en": "Weakness slows you down, so go to sleep or drink some energy potions.",
+        "describtion_pl": "Słabość cię spowalnia, więc albo idź do spania, albo wypij energetyczną miksturę.",
+        "type": 0,
+        "impact": {
+            "duration_time": -1,
+            "speed": 0.7,
+            "damage": 0.6
+        }
+    }
+}
