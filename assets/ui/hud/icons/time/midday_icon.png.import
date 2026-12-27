@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ks03mik7ggxf"
-path="res://.godot/imported/midday_icon.png-9c5aa7e06188ee707f18f6aeb01502e1.ctex"
+path="res://.godot/imported/midday_icon.png-84b7bd17531a9dbbf841692ae1f4344b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/hud/icons/time_icons/midday_icon.png"
-dest_files=["res://.godot/imported/midday_icon.png-9c5aa7e06188ee707f18f6aeb01502e1.ctex"]
+source_file="res://assets/ui/hud/icons/time/midday_icon.png"
+dest_files=["res://.godot/imported/midday_icon.png-84b7bd17531a9dbbf841692ae1f4344b.ctex"]
 
 [params]
 

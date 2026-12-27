@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx5krsi3gucv4"
-path="res://.godot/imported/day_time_border.png-312352402c509bb756d6953e7e4ce31a.ctex"
+uid="uid://c4px0v8xbprty"
+path="res://.godot/imported/morning_icon.png-27d9d056bb6139ed01c129ba7d721683.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/hud/icons/time_icons/day_time_border.png"
-dest_files=["res://.godot/imported/day_time_border.png-312352402c509bb756d6953e7e4ce31a.ctex"]
+source_file="res://assets/ui/hud/icons/time/morning_icon.png"
+dest_files=["res://.godot/imported/morning_icon.png-27d9d056bb6139ed01c129ba7d721683.ctex"]
 
 [params]
 

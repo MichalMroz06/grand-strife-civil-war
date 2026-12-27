@@ -104,6 +104,7 @@ Window settings could not be applied in default, cause of debbuging tools and em
 
 ## 📁 Project Structure
 
+- `addons` - Folder with extensions
 - `assets` - Folder with 'raw' files, such as graphics, fonts
   - `audio` - Folder with audio for game
     - `licences` - Folder with licences for every audio file
@@ -116,8 +117,19 @@ Window settings could not be applied in default, cause of debbuging tools and em
     - `cursor` - Folder with cursor graphic
     - `elements` - Folder with ui elements assets
     - `fonts` - Folder with fonts
+    - `hud` - Folder with assets used in hud
+      - `bars` - Folder with graphic for bars
+      - `icons` - Folder with icons
+        - `effects` - Folder with effects icons
+        - `items` - Folder with items icons
+        - `stats` - Folder with stats icons
+        - `time` - Folder with time icons
+      - `placeholders` - Folder with various placeholders
 - `common` - Folder with scripts, resources available in whole project
   - `autoload` - Folder with autoload scripts
+  - `data` - Folder with data for various things, mostly saved in json files
+    - `effects` - Folder with informations about effects
+    - `items` - Folder with informations about items
   - `debug` - Folder with debug tools available globally
   - `resources` - Folder with resources used globally in project
   - `state_machine` - Folder with state machine handler, state class
@@ -135,6 +147,8 @@ Window settings could not be applied in default, cause of debbuging tools and em
       - `settings_sections` - Folder with section used in settings page
     - `player_hud` - Folder with scenes for player hud
     - `ui_elements` - Folder with new custom ui elements
+  - `worlds` - Folder with playable leves
+    - `tutorial` - Folder with tutorial files
 
 ---
 
