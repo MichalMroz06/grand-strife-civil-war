@@ -670,7 +670,7 @@ expand_mode = 1
 visible = false
 layout_mode = 3
 anchor_left = 0.02
-anchor_top = 0.6
+anchor_top = 0.5
 anchor_right = 0.22
 anchor_bottom = 0.76
 grow_horizontal = 2
@@ -692,9 +692,9 @@ patch_margin_bottom = 32
 [node name="item_title_lbl" type="Label" parent="item_selected_info_container" unique_id=844841082]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = -0.02
+anchor_top = 0.04
 anchor_right = 1.0
-anchor_bottom = -0.02
+anchor_bottom = 0.04
 offset_bottom = 23.0
 grow_horizontal = 2
 theme = ExtResource("21_2x8qg")
@@ -705,12 +705,25 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.06
-anchor_top = 0.42
-anchor_right = 0.94
+anchor_top = 0.26
+anchor_right = 0.64
 anchor_bottom = 0.96
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("26_3itey")
+autowrap_mode = 3
+
+[node name="item_stats_lbl" type="Label" parent="item_selected_info_container" unique_id=627941508]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.64
+anchor_top = 0.26
+anchor_right = 0.96
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("26_3itey")
+horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="item_selection_container" type="Control" parent="." unique_id=1177622338]

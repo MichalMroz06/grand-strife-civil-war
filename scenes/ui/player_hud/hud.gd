@@ -23,6 +23,7 @@ extends CanvasLayer
 @onready var item_selected_info_container: Control = $item_selected_info_container
 @onready var item_title_lbl: Label = $item_selected_info_container/item_title_lbl
 @onready var item_description_lbl: Label = $item_selected_info_container/item_description_lbl
+@onready var item_stats_lbl: Label = $item_selected_info_container/item_stats_lbl
 
 @onready var effect_info_section: Control = $effects_container/effect_info_section
 @onready var effect_name_lbl: Label = $effects_container/effect_info_section/effect_name_lbl
@@ -261,6 +262,13 @@ func on_item_slot_mouse_entered(item_slot: String, current_lang: String) -> void
 	var language = current_lang.split("_")[0]
 	item_title_lbl.text = item_data[item_slot][str("name_" + language)].capitalize()
 	item_description_lbl.text = item_data[item_slot][str("describtion_" + language)]
+	item_stats_lbl.text = ""
+	if item_slot != "item_01":
+		for k in item_data[item_slot]["stats"]:
+			var v = item_data[item_slot]["stats"][k]
+			if k != "base_durability":
+				item_stats_lbl.text += str(k).capitalize() + ": " + str(v) + "\n"
+	
 	item_selected_info_container.visible = true
 
 func on_item_slot_mouse_exited() -> void:
